@@ -113,112 +113,239 @@ const cleanupHTML = `
     <script src="https://cdn.jsdelivr.net/npm/axios@1.4.0/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
+        :root {
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --ring: #6366f1;
+            --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+
+            --danger: #ef4444;
+            --danger-600: #dc2626;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --teal: #14b8a6;
+            --purple: #8b5cf6;
+            --orange: #f97316;
+            --red: #ef4444;
+            --maroon: #991b1b;
+            --grey: #6b7280;
+        }
+
+        /* Dark mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --surface: #0b1220;
+                --surface-2: #0f172a;
+                --text: #e5e7eb;
+                --muted: #94a3b8;
+                --shadow: 0 20px 40px rgba(0,0,0,0.45);
+            }
+        }
+
+        html, body { height: 100%; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             margin: 0;
-            padding: 20px;
+            padding: 24px;
             min-height: 100vh;
+            color: var(--text);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) fixed;
+            background-size: cover;
         }
+
         .container {
-            max-width: 900px;
+            max-width: 1040px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(100,116,139,0.15);
+        }
+
+        header.page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
         }
         h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
             font-size: 28px;
+            line-height: 1.2;
+            margin: 0;
         }
+        p.subtle {
+            color: var(--muted);
+            margin: 6px 0 0 0;
+            font-size: 14px;
+        }
+
         .warning {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 30px;
-            color: #856404;
+            background: #fff7ed;
+            border: 1px solid #fdba74;
+            color: #9a3412;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 16px 0 24px 0;
         }
+
         .kill-switch-section {
-            background: linear-gradient(135deg, #ff6b6b, #c0392b);
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 30px;
-            color: white;
-            text-align: center;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fff;
+            border-radius: 14px;
+            padding: 18px;
+            margin: 8px 0 24px 0;
+            border: 1px solid rgba(255,255,255,0.2);
         }
-        .button-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
+        .kill-switch-section h2 {
+            margin: 0 0 8px 0;
+            font-size: 20px;
+            letter-spacing: .3px;
+        }
+        .kill-switch-section p {
+            margin: 0;
+            opacity: .95;
         }
         .kill-switch-buttons {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
         }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
         button {
-            padding: 15px 25px;
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 14px 18px;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            color: white;
+            transition: transform .12s ease, box-shadow .2s ease, background .2s ease, filter .2s ease;
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(2, 6, 23, .15);
         }
         button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-1px);
+            filter: brightness(1.03);
         }
-        .delete-rounds { background: #e74c3c; }
-        .delete-bets { background: #e67e22; }
-        .delete-winners { background: #f39c12; }
-        .reset-totals { background: #9b59b6; }
-        .reset-deposits { background: #3498db; }
-        .reset-balance { background: #16a085; }
-        .delete-all { background: #c0392b; }
-        .kill-switch-all { background: #8b0000; border: 2px solid #ff6b6b; }
-        .kill-switch-keep-users { background: #d2691e; border: 2px solid #ffa500; }
+        button:active {
+            transform: translateY(0);
+            filter: brightness(.96);
+        }
+        button:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 4px rgba(99,102,241,.35);
+        }
+
+        .delete-rounds { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .delete-bets { background: linear-gradient(135deg, #fb923c, #f97316); }
+        .delete-winners { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .reset-totals { background: linear-gradient(135deg, #a78bfa, #8b5cf6); }
+        .reset-deposits { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+        .reset-balance { background: linear-gradient(135deg, #2dd4bf, #14b8a6); }
+        .delete-all { background: linear-gradient(135deg, #dc2626, #991b1b); }
+        .kill-switch-all { background: linear-gradient(135deg, #7f1d1d, #b91c1c); border: 2px solid rgba(255, 255, 255, 0.35); }
+        .kill-switch-keep-users { background: linear-gradient(135deg, #b45309, #f59e0b); border: 2px solid rgba(255, 255, 255, 0.35); }
+
         .status {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 8px;
+            margin-top: 18px;
+            padding: 12px 14px;
+            border-radius: 10px;
             display: none;
+            border: 1px solid rgba(100,116,139,0.2);
+            background: var(--surface-2);
+            color: var(--text);
         }
-        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status.success { background: rgba(16,185,129,0.12); color: #065f46; border-color: rgba(16,185,129,0.35); }
+        .status.error { background: rgba(239,68,68,0.12); color: #7f1d1d; border-color: rgba(239,68,68,0.35); }
+
         .loading {
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #3498db;
+            border: 3px solid rgba(148,163,184,0.3);
+            border-top: 3px solid var(--info);
             border-radius: 50%;
             animation: spin 1s linear infinite;
+            margin-right: 8px;
         }
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        .section {
+            background: var(--surface-2);
+            border: 1px solid rgba(100,116,139,0.15);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+        .section h2 {
+            margin: 0 0 14px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid rgba(100,116,139,0.15);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(2,6,23,0.05);
+        }
+        .stat-emoji { font-size: 22px; margin-bottom: 6px; }
+        .stat-name { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+        .stat-value { font-size: 18px; font-weight: 800; }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .btn-secondary { background: linear-gradient(135deg, #94a3b8, #475569); }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🎰 ระบบจัดการฐานข้อมูล Pokdeng</h1>
-        
-        <div class="warning">
+        <header class="page-header">
+            <div>
+                <h1>🎰 ระบบจัดการฐานข้อมูล Pokdeng</h1>
+                <p class="subtle">เครื่องมือสำหรับล้าง/รีเซ็ตข้อมูลอย่างปลอดภัย</p>
+            </div>
+            <div class="toolbar">
+                <button class="btn-secondary" onclick="loadDatabaseStats()">🔄 รีเฟรชข้อมูล</button>
+            </div>
+        </header>
+
+        <div class="warning" role="alert">
             <strong>⚠️ คำเตือน:</strong> การดำเนินการเหล่านี้จะลบข้อมูลจากฐานข้อมูลอย่างถาวร กรุณาใช้ความระมัดระวัง
         </div>
 
         <!-- Kill Switch Section -->
         <div class="kill-switch-section">
-            <h2 style="margin-top: 0;">💥 KILL SWITCH - ล้างข้อมูลทั้งหมด</h2>
+            <h2>💥 KILL SWITCH - ล้างข้อมูลทั้งหมด</h2>
             <p>⚠️ การดำเนินการเหล่านี้จะลบข้อมูลจำนวนมากอย่างถาวร!</p>
             <div class="kill-switch-buttons">
                 <button class="kill-switch-all" onclick="killSwitchAll()">
@@ -256,18 +383,19 @@ const cleanupHTML = `
             </button>
         </div>
 
-        <div id="status" class="status"></div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
         
         <!-- ส่วนแสดงข้อมูลฐานข้อมูล -->
-        <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
-            <h2 style="text-align: center; color: #333; margin-bottom: 20px;">📊 ข้อมูลในฐานข้อมูล</h2>
-            <div id="database-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
-                <div style="text-align: center; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-                    <div class="loading"></div> กำลังโหลด...
+        <div class="section">
+            <h2>📊 ข้อมูลในฐานข้อมูล</h2>
+            <div id="database-stats" class="stats-grid">
+                <div class="stat-card" style="display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <div class="loading"></div>
+                    <span>กำลังโหลด...</span>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 15px;">
-                <button style="background: #6c757d; padding: 10px 20px;" onclick="loadDatabaseStats()">🔄 รีเฟรชข้อมูล</button>
+            <div class="toolbar">
+                <button class="btn-secondary" onclick="loadDatabaseStats()">🔄 รีเฟรชข้อมูล</button>
             </div>
         </div>
     </div>
@@ -523,10 +651,10 @@ const cleanupHTML = `
                 let html = '';
                 for (const [table, count] of Object.entries(stats)) {
                     const emoji = getTableEmoji(table);
-                    html += '<div style="text-align: center; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">' +
-                            '<div style="font-size: 20px; margin-bottom: 5px;">' + emoji + '</div>' +
-                            '<div style="font-size: 12px; color: #666; margin-bottom: 3px;">' + table + '</div>' +
-                            '<div style="font-size: 18px; font-weight: bold; color: #333;">' + count.toLocaleString() + '</div>' +
+                    html += '<div class="stat-card">' +
+                            '<div class="stat-emoji">' + emoji + '</div>' +
+                            '<div class="stat-name">' + table + '</div>' +
+                            '<div class="stat-value">' + count.toLocaleString() + '</div>' +
                             '</div>';
                 }
                 
@@ -535,7 +663,7 @@ const cleanupHTML = `
             } catch (error) {
                 console.error('Error loading database stats:', error);
                 document.getElementById('database-stats').innerHTML = 
-                    '<div style="text-align: center; padding: 20px; color: #e74c3c;">' +
+                    '<div class="stat-card" style="color:#ef4444;">' +
                         '❌ ไม่สามารถโหลดข้อมูลได้' +
                     '</div>';
             }
